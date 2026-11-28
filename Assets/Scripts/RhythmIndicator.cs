@@ -17,7 +17,6 @@ public class RhythmIndicator : MonoBehaviour
     private float _timer;
     private float _beatInterval;
     private LineRenderer _lineRenderer;
-    private Vector3[] _wavePositions;   // EXP1: reusable buffer
     void Start()
     {
         if (rhythmManager == null)
@@ -33,7 +32,6 @@ public class RhythmIndicator : MonoBehaviour
         waveObj.layer = gameObject.layer;
         _lineRenderer = waveObj.AddComponent<LineRenderer>();
         _lineRenderer.positionCount = wavePoints;
-        _wavePositions = new Vector3[wavePoints];
         _lineRenderer.startWidth = 0.1f;
         _lineRenderer.endWidth = 0.1f;
         Material mat = new Material(Shader.Find("Sprites/Default"));
@@ -88,19 +86,16 @@ public class RhythmIndicator : MonoBehaviour
     void DrawWave(float progress)
     {
         if (_lineRenderer == null) return;
-        // EXP1: read the transform once and update the line with a single SetPositions call
-        Vector3 basePos = transform.position;
         for (int i = 0; i < wavePoints; i++)
         {
             float t = (float)i / (wavePoints - 1);
             float x = Mathf.Lerp(-waveWidth / 2f, waveWidth / 2f, t);
             float y = Mathf.Sin((t + progress) * Mathf.PI * 2f) * waveHeight;
-            _wavePositions[i] = new Vector3(
-                basePos.x + x * 0.01f,
-                basePos.y + y * 0.1f,
-                0f
-            );
+            _lineRenderer.SetPosition(i, new Vector3(
+                transform.position.x + x * 0.01f,
+                transform.position.y + y * 0.1f,
+                0
+            ));
         }
-        _lineRenderer.SetPositions(_wavePositions);
     }
 }
