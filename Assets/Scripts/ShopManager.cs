@@ -47,9 +47,9 @@ public class ShopManager : MonoBehaviour
 
     private string[] _descriptions = {
     "Standard spice harvesting machine",
-    "Vanguard harvester. 10% faster",
-    "Ironclad harvester. 10% more durable",
-    "Nomad harvester. Silent and stealthy"
+    "Vanguard harvester. Cosmetic skin",
+    "Ironclad harvester. Cosmetic skin",
+    "Nomad harvester. Cosmetic skin"
 };
 
     private string[] _prices = {
