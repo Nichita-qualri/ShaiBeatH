@@ -8,6 +8,6 @@ public static class PerfSettings
     static void Apply()
     {
         QualitySettings.vSyncCount = 0;
-        Application.targetFrameRate = 60;
+        Application.targetFrameRate = 90;
     }
 }
