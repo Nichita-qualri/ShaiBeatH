@@ -309,7 +309,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: ON
+  m_text: Settings and Options Menu
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: fbe89b4b496dad04b9ea82e81ee16d59, type: 2}
   m_sharedMaterial: {fileID: 1681261651516276507, guid: fbe89b4b496dad04b9ea82e81ee16d59, type: 2}
